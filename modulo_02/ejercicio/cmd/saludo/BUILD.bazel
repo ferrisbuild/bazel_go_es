@@ -1,0 +1,15 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "saludo_lib",
+    srcs = ["main.go"],
+    importpath = "ejemplo.com/curso/cmd/saludo",
+    visibility = ["//visibility:private"],
+    deps = ["//saludos"],
+)
+
+go_binary(
+    name = "saludo",
+    embed = [":saludo_lib"],
+    visibility = ["//visibility:public"],
+)

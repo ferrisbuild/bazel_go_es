@@ -1,0 +1,18 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "despedida_lib",
+    srcs = ["main.go"],
+    importpath = "ejemplo.com/curso/cmd/despedida",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//saludos",
+        "//saludos/horario",
+    ],
+)
+
+go_binary(
+    name = "despedida",
+    embed = [":despedida_lib"],
+    visibility = ["//visibility:public"],
+)
